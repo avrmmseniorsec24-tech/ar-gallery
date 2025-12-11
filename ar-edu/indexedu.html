@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AR Educational App</title>
+
+    <!-- A-Frame -->
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+
+    <!-- AR.js -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <style>
+      body, html { margin: 0; overflow: hidden; }
+      #infoBox {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        color: white;
+        padding: 10px 15px;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 10px;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="infoBox">Click a 3D model to see info</div>
+
+    <a-scene embedded arjs="sourceType: webcam;">
+      
+      <!-- Tiger Model -->
+      <a-entity id="tigerModel"
+        gltf-model="models/heart.glb"
+        position="0 0 0"
+        scale="0.5 0.5 0.5"
+        rotation="0 180 0"
+        animation="property: rotation; to: 0 540 0; loop: true; dur: 5000">
+      </a-entity>
+
+    </a-scene>
+
+    <script>
+      const infoBox = document.getElementById("infoBox");
+
+      document.getElementById("tigerModel").addEventListener("click", () => {
+        infoBox.innerHTML = "🐯 Tiger: A carnivorous animal found in forests.";
+        infoBox.style.display = "block";
+      });
+    </script>
+
+<a-sound src="assets/tiger.mp3" autoplay="false" id="audioTiger"></a-sound>
+
+<script>
+document.getElementById("tigerModel").addEventListener("click", () => {
+   document.querySelector("#audioTiger").components.sound.playSound();
+});
+</script>
+
+
+  </body>
+</html>
